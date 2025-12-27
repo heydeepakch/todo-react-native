@@ -78,6 +78,19 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.todoapptemp"
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    
+    kotlin {
+        jvmToolchain {
+            // Don't require specific Java version, use current
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+    
     defaultConfig {
         applicationId "com.todoapptemp"
         minSdkVersion rootProject.ext.minSdkVersion
